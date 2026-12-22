@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user biometric profile, daily macro/micronutrient targets, and fitness goals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "age": { "type": "integer", "description": "Age in years" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE"] },
+        "heightCm": { "type": "number", "description": "Height in centimeters" },
+        "weightKg": { "type": "number", "description": "Weight in kilograms" },
+        "activityLevel": { "type": "string", "enum": ["SEDENTARY", "LIGHT", "MODERATE", "ACTIVE", "VERY_ACTIVE"] },
+        "goal": { "type": "string", "enum": ["LOSE_WEIGHT", "MAINTAIN", "BUILD_MUSCLE", "ENDURANCE"] },
+        "equipment": { "type": "string", "enum": ["BODYWEIGHT", "DUMBBELLS", "FULL_GYM"] },
+        "workoutDaysPerWeek": { "type": "integer", "description": "Target workout days per week" },
+        "dailyStepGoal": { "type": "integer", "description": "Target daily steps" },
+        "dailyCalorieTarget": { "type": "integer", "description": "Daily calorie budget" },
+        "proteinTargetG": { "type": "integer" },
+        "carbsTargetG": { "type": "integer" },
+        "fatTargetG": { "type": "integer" },
+        "fiberTargetG": { "type": "integer" },
+        "waterTargetGlasses": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId", "displayName", "age", "gender", "heightCm", "weightKg",
+        "activityLevel", "goal", "equipment", "workoutDaysPerWeek",
+        "dailyStepGoal", "dailyCalorieTarget", "proteinTargetG", "carbsTargetG",
+        "fatTargetG", "fiberTargetG", "waterTargetGlasses", "onboardingCompleted",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily activity metrics including hardware sensor steps, manual walking steps, water glasses, and workout calories burned.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "ISO date string yyyy-MM-dd" },
+        "sensorSteps": { "type": "integer" },
+        "manualSteps": { "type": "integer" },
+        "waterGlasses": { "type": "integer" },
+        "workoutCaloriesBurned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "dateKey", "sensorSteps", "manualSteps",
+        "waterGlasses", "workoutCaloriesBurned", "createdAt", "updatedAt"
+      ]
+    },
+    "FoodEntry": {
+      "title": "FoodEntry",
+      "description": "Cronometer-style logged meal item with macronutrients and key micronutrients.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "foodName": { "type": "string" },
+        "servingLabel": { "type": "string" },
+        "servings": { "type": "number" },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "vitAMcg": { "type": "number" },
+        "vitCMg": { "type": "number" },
+        "vitDMcg": { "type": "number" },
+        "vitB12Mcg": { "type": "number" },
+        "ironMg": { "type": "number" },
+        "calciumMg": { "type": "number" },
+        "potassiumMg": { "type": "number" },
+        "magnesiumMg": { "type": "number" },
+        "zincMg": { "type": "number" },
+        "sodiumMg": { "type": "number" },
+        "sourceType": { "type": "string", "enum": ["CATALOG", "AI_ESTIMATE", "CUSTOM"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "dateKey", "mealType", "foodName", "servingLabel", "servings",
+        "calories", "proteinG", "carbsG", "fatG", "fiberG",
+        "vitAMcg", "vitCMg", "vitDMcg", "vitB12Mcg", "ironMg",
+        "calciumMg", "potassiumMg", "magnesiumMg", "zincMg", "sodiumMg",
+        "sourceType", "createdAt", "updatedAt"
+      ]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Personalized multi-day workout program generated by AI or edited by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "goal": { "type": "string", "enum": ["LOSE_WEIGHT", "MAINTAIN", "BUILD_MUSCLE", "ENDURANCE"] },
+        "equipment": { "type": "string", "enum": ["BODYWEIGHT", "DUMBBELLS", "FULL_GYM"] },
+        "daysPerWeek": { "type": "integer" },
+        "summary": { "type": "string" },
+        "generatedByAi": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "days": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "title", "goal", "equipment", "daysPerWeek",
+        "summary", "generatedByAi", "active", "days", "createdAt", "updatedAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed workout session record with duration and estimated calories burned.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "planTitle": { "type": "string" },
+        "dayTitle": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "completedExercises": { "type": "integer" },
+        "totalExercises": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "dateKey", "planTitle", "dayTitle",
+        "durationMinutes", "caloriesBurned", "completedExercises",
+        "totalExercises", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and personalized targets"
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily step counter, hydration, and activity burn summary"
+    },
+    "/users/{userId}/foodEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/FoodEntry" },
+      "description": "Daily meal and micronutrient entries"
+    },
+    "/users/{userId}/workoutPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WorkoutPlan" },
+      "description": "AI-generated and user-customized workout plans"
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Completed workout session logs"
+    }
+  }
+}

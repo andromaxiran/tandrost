@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">تندرست</string>
+    <string name="auth_welcome_title">به تندرست خوش آمدید</string>
+    <string name="auth_welcome_subtitle">همراه هوشمند شما برای قدم‌شمار، تغذیه دقیق مشابه کرونومتر و برنامه تمرینی شخصی‌سازی‌شده</string>
+    <string name="auth_sign_in_google">ورود با حساب گوگل</string>
+    <string name="auth_sync_note">اطلاعات تغذیه، قدم‌ها و تمرین‌های شما به صورت امن در حساب گوگل ذخیره و همگام‌سازی می‌شوند.</string>
+    <string name="nav_today">امروز</string>
+    <string name="nav_nutrition">تغذیه</string>
+    <string name="nav_workout">تمرین</string>
+    <string name="nav_profile">پروفایل</string>
+    <string name="step_permission_rationale">برای شمارش خودکار قدم‌ها با سنسور گوشی، اجازه دسترسی به فعالیت بدنی را تایید کنید.</string>
+    <string name="step_permission_grant">فعال‌سازی قدم‌شمار</string>
+    <string name="step_no_sensor">سنسور قدم‌شمار سخت‌افزاری روی این دستگاه فعال نیست؛ می‌توانید پیاده‌روی خود را به صورت دستی ثبت کنید.</string>
+    <string name="ai_workout_generate">طراحی برنامه هوشمند با هوش مصنوعی</string>
+    <string name="ai_food_estimate">برآورد هوشمند غذا با هوش مصنوعی</string>
+    <string name="sign_out">خروج از حساب</string>
+</resources>

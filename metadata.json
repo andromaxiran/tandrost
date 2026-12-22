@@ -1,0 +1,6 @@
+{
+  "name": "تندرست",
+  "description": "اپلیکیشن ورزشی فارسی با قدم‌شمار، ثبت دقیق تغذیه و ریزمغذی‌ها و برنامه تمرینی هوشمند",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
