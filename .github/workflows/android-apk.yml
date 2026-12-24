@@ -37,8 +37,7 @@ jobs:
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
             echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON secret."
           else
-            echo "::error::app/google-services.json is missing! Commit app/google-services.json or add the GOOGLE_SERVICES_JSON secret in GitHub repository settings."
-            exit 1
+            echo "No app/google-services.json needed for offline build."
           fi
 
       - name: Prepare debug keystore

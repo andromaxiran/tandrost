@@ -14,7 +14,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.core.configureAppCheck
 import com.example.data.AiCoachService
 import com.example.data.FitnessRepository
 import com.example.data.local.TandorostDatabase
@@ -26,9 +25,6 @@ import com.example.viewmodel.TandorostViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Configure App Check for Firebase AI Logic before UI or AI calls
-        configureAppCheck(this, intent)
 
         enableEdgeToEdge()
 
