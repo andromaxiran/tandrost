@@ -253,6 +253,13 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
+                Text(
+                    text = stringResource(R.string.developer_credit),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.testTag("developer_credit_auth")
+                )
             }
         }
     }
