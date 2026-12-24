@@ -1,10 +1,5 @@
 package com.example.model
 
-import androidx.annotation.Keep
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.DocumentId
-import com.google.firebase.firestore.IgnoreExtraProperties
-import com.google.firebase.firestore.ServerTimestamp
 import kotlin.math.roundToInt
 
 sealed interface UiState<out T> {
@@ -82,11 +77,9 @@ enum class FoodSourceType(val titleFa: String) {
     }
 }
 
-@Keep
-@IgnoreExtraProperties
 data class UserProfile(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "local_user",
+    val userId: String = "local_user",
     val displayName: String = "",
     val age: Long = 28L,
     val gender: String = Gender.MALE.name,
@@ -104,31 +97,27 @@ data class UserProfile(
     val fiberTargetG: Long = 30L,
     val waterTargetGlasses: Long = 8L,
     val onboardingCompleted: Boolean = false,
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val updatedAtMillis: Long = System.currentTimeMillis()
 )
 
-@Keep
-@IgnoreExtraProperties
 data class DailyLog(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "",
+    val userId: String = "local_user",
     val dateKey: String = "",
     val sensorSteps: Long = 0L,
     val manualSteps: Long = 0L,
     val waterGlasses: Long = 0L,
     val workoutCaloriesBurned: Long = 0L,
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val updatedAtMillis: Long = System.currentTimeMillis()
 ) {
     val totalSteps: Long get() = (sensorSteps + manualSteps).coerceAtLeast(0L)
 }
 
-@Keep
-@IgnoreExtraProperties
 data class FoodEntry(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "",
+    val userId: String = "local_user",
     val dateKey: String = "",
     val mealType: String = MealType.LUNCH.name,
     val foodName: String = "",
@@ -150,12 +139,10 @@ data class FoodEntry(
     val zincMg: Double = 0.0,
     val sodiumMg: Double = 0.0,
     val sourceType: String = FoodSourceType.CATALOG.name,
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val updatedAtMillis: Long = System.currentTimeMillis()
 )
 
-@Keep
-@IgnoreExtraProperties
 data class WorkoutExercise(
     val name: String = "",
     val muscleGroup: String = "",
@@ -165,8 +152,6 @@ data class WorkoutExercise(
     val notes: String = ""
 )
 
-@Keep
-@IgnoreExtraProperties
 data class WorkoutDay(
     val dayIndex: Long = 1L,
     val dayTitle: String = "",
@@ -176,11 +161,9 @@ data class WorkoutDay(
     val exercises: List<WorkoutExercise> = emptyList()
 )
 
-@Keep
-@IgnoreExtraProperties
 data class WorkoutPlan(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "",
+    val userId: String = "local_user",
     val title: String = "",
     val goal: String = FitnessGoal.MAINTAIN.name,
     val equipment: String = EquipmentType.BODYWEIGHT.name,
@@ -189,15 +172,13 @@ data class WorkoutPlan(
     val generatedByAi: Boolean = false,
     val active: Boolean = true,
     val days: List<WorkoutDay> = emptyList(),
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val updatedAtMillis: Long = System.currentTimeMillis()
 )
 
-@Keep
-@IgnoreExtraProperties
 data class WorkoutLog(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "",
+    val userId: String = "local_user",
     val dateKey: String = "",
     val planTitle: String = "",
     val dayTitle: String = "",
@@ -205,8 +186,8 @@ data class WorkoutLog(
     val caloriesBurned: Long = 200L,
     val completedExercises: Long = 0L,
     val totalExercises: Long = 1L,
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = System.currentTimeMillis(),
+    val updatedAtMillis: Long = System.currentTimeMillis()
 )
 
 data class MicronutrientTarget(

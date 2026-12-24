@@ -73,8 +73,7 @@ fun MainShell(
     defaultDisplayName: String,
     hasHardwareStepSensor: Boolean,
     liveSensorSteps: Long,
-    onStartSensor: () -> Unit,
-    onSignOut: () -> Unit
+    onStartSensor: () -> Unit
 ) {
     val profileState by viewModel.profileState.collectAsStateWithLifecycle()
     val dailyLogState by viewModel.dailyLogState.collectAsStateWithLifecycle()
@@ -124,12 +123,6 @@ fun MainShell(
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.error
                 )
-                Button(
-                    onClick = onSignOut,
-                    modifier = Modifier.padding(top = 16.dp)
-                ) {
-                    Text(stringResource(R.string.sign_out))
-                }
             }
         }
         is UiState.Success -> {
@@ -261,8 +254,7 @@ fun MainShell(
                                             profile = profile,
                                             recentLogs = recentLogs,
                                             workoutLogs = workoutLogs,
-                                            onEditProfile = { isEditingProfile = true },
-                                            onSignOut = onSignOut
+                                            onEditProfile = { isEditingProfile = true }
                                         )
                                     }
                                 }

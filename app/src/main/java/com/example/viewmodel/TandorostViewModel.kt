@@ -22,7 +22,6 @@ import com.example.model.WorkoutDay
 import com.example.model.WorkoutExercise
 import com.example.model.WorkoutLog
 import com.example.model.WorkoutPlan
-import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.TimeoutCancellationException
@@ -43,8 +42,8 @@ private const val STOP_TIMEOUT_MS = 5000L
 class TandorostViewModel(
     private val repository: FitnessRepository,
     private val aiCoachService: AiCoachService,
-    private val currentUserId: String,
-    private val defaultDisplayName: String
+    private val currentUserId: String = "local_user",
+    private val defaultDisplayName: String = "ورزشکار"
 ) : ViewModel() {
 
     private val _selectedDateKey = MutableStateFlow(PersianFormatters.todayDateKey())
@@ -61,20 +60,12 @@ class TandorostViewModel(
 
     private var lastSyncedSensorSteps: Long = -1L
 
-    private fun unwrapFirestoreError(error: Throwable): Throwable {
-        val firestoreError = generateSequence(error) { it.cause }
-            .filterIsInstance<FirebaseFirestoreException>()
-            .firstOrNull()
-        if (firestoreError == null && error is CancellationException) throw error
-        return firestoreError ?: error
-    }
-
     val profileState: StateFlow<UiState<UserProfile?>> = repository.observeUserProfile(currentUserId)
         .map<UserProfile?, UiState<UserProfile?>> { UiState.Success(it) }
         .catch { error ->
-            val root = unwrapFirestoreError(error)
-            Log.w(TAG, "Failed observing user profile", root)
-            emit(UiState.Error(root.message ?: "خطا در دریافت پروفایل کاربری"))
+            if (error is CancellationException) throw error
+            Log.w(TAG, "Failed observing user profile", error)
+            emit(UiState.Error(error.message ?: "خطا در دریافت پروفایل کاربری"))
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UiState.Loading)
 
@@ -82,18 +73,18 @@ class TandorostViewModel(
         .flatMapLatest { dateKey -> repository.observeDailyLog(currentUserId, dateKey) }
         .map<DailyLog?, UiState<DailyLog?>> { UiState.Success(it) }
         .catch { error ->
-            val root = unwrapFirestoreError(error)
-            Log.w(TAG, "Failed observing daily log", root)
-            emit(UiState.Error(root.message ?: "خطا در دریافت آمار روزانه"))
+            if (error is CancellationException) throw error
+            Log.w(TAG, "Failed observing daily log", error)
+            emit(UiState.Error(error.message ?: "خطا در دریافت آمار روزانه"))
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UiState.Loading)
 
     val recentDailyLogsState: StateFlow<UiState<List<DailyLog>>> = repository.observeRecentDailyLogs(currentUserId, 7L)
         .map<List<DailyLog>, UiState<List<DailyLog>>> { UiState.Success(it) }
         .catch { error ->
-            val root = unwrapFirestoreError(error)
-            Log.w(TAG, "Failed observing recent daily logs", root)
-            emit(UiState.Error(root.message ?: "خطا در دریافت روند هفتگی"))
+            if (error is CancellationException) throw error
+            Log.w(TAG, "Failed observing recent daily logs", error)
+            emit(UiState.Error(error.message ?: "خطا در دریافت روند هفتگی"))
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UiState.Loading)
 
@@ -101,27 +92,27 @@ class TandorostViewModel(
         .flatMapLatest { dateKey -> repository.observeFoodEntries(currentUserId, dateKey) }
         .map<List<FoodEntry>, UiState<List<FoodEntry>>> { UiState.Success(it) }
         .catch { error ->
-            val root = unwrapFirestoreError(error)
-            Log.w(TAG, "Failed observing food entries", root)
-            emit(UiState.Error(root.message ?: "خطا در دریافت لیست غذاها"))
+            if (error is CancellationException) throw error
+            Log.w(TAG, "Failed observing food entries", error)
+            emit(UiState.Error(error.message ?: "خطا در دریافت لیست غذاها"))
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UiState.Loading)
 
     val workoutPlansState: StateFlow<UiState<List<WorkoutPlan>>> = repository.observeWorkoutPlans(currentUserId)
         .map<List<WorkoutPlan>, UiState<List<WorkoutPlan>>> { UiState.Success(it) }
         .catch { error ->
-            val root = unwrapFirestoreError(error)
-            Log.w(TAG, "Failed observing workout plans", root)
-            emit(UiState.Error(root.message ?: "خطا در دریافت برنامه‌های تمرینی"))
+            if (error is CancellationException) throw error
+            Log.w(TAG, "Failed observing workout plans", error)
+            emit(UiState.Error(error.message ?: "خطا در دریافت برنامه‌های تمرینی"))
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UiState.Loading)
 
     val workoutLogsState: StateFlow<UiState<List<WorkoutLog>>> = repository.observeWorkoutLogs(currentUserId, 14L)
         .map<List<WorkoutLog>, UiState<List<WorkoutLog>>> { UiState.Success(it) }
         .catch { error ->
-            val root = unwrapFirestoreError(error)
-            Log.w(TAG, "Failed observing workout logs", root)
-            emit(UiState.Error(root.message ?: "خطا در دریافت سابقه تمرین‌ها"))
+            if (error is CancellationException) throw error
+            Log.w(TAG, "Failed observing workout logs", error)
+            emit(UiState.Error(error.message ?: "خطا در دریافت سابقه تمرین‌ها"))
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UiState.Loading)
 
